@@ -33,13 +33,18 @@ const keySet = () => { P.loadEnv(); return Boolean((process.env.TYPESAFE_API_KEY
 const cut = (s, n) => { s = String(s ?? "").replace(/\n/g, " ").trim(); return s.length <= n ? s : s.slice(0, n - 1) + "…"; };
 const pad = (s, n) => cut(s, n).padEnd(n);
 const parseAnswers = (r) => (r.answers ? JSON.parse(r.answers) : null);
+// Table column labels for Jev's level / location choices.
+const SHORT = { right_level: "right", stretch: "stretch", too_junior: "junior", too_senior: "senior",
+  fits: "fits", unclear: "unclear", does_not_fit: "no" };
 
 export function jobDict(r, full = false) {
   const ans = parseAnswers(r);
   const d = { id: r.id, score: r.score, company: r.company, title: r.title, location: r.location, remote: Boolean(r.remote),
     url: r.url, posted_at: r.posted_at, first_seen: r.first_seen, mark: r.mark, note: r.note, jev: brief(ans),
     filter: r.f_reason, status: r.status };
-  if (full) Object.assign(d, { description: r.description, jev_answers: ans });
+  // Drop each answer's `legend` (the question's scale text, the same for every job): it only costs tokens.
+  const lean = ans && Object.fromEntries(Object.entries(ans).map(([k, { legend, ...v }]) => [k, v]));
+  if (full) Object.assign(d, { description: r.description, jev_answers: lean });
   return d;
 }
 
@@ -172,7 +177,7 @@ const commands = {
     console.log(`${"id".padStart(5)} ${"score".padStart(5)}  ${pad("company", 16)} ${pad("title", tw)} ${pad("location", 22)} fit/lvl/loc`);
     for (const r of rows) {
       const b = brief(parseAnswers(r));
-      const jev = r.answers ? `${b.fit}/${(b.level || "-").slice(0, 6)}/${(b.location || "-").slice(0, 6)}` : "-";
+      const jev = r.answers ? `${b.fit}/${SHORT[b.level] ?? b.level ?? "-"}/${SHORT[b.location] ?? b.location ?? "-"}` : "-";
       const m = r.mark && !["applied", "hidden"].includes(a.status) ? ` [${r.mark}]` : "";
       console.log(`${String(r.id).padStart(5)} ${(r.score == null ? "-" : Math.round(r.score)).toString().padStart(5)}  ${pad(r.company, 16)} ${pad(r.title + m, tw)} ${pad(r.location, 22)} ${jev}`);
     }
