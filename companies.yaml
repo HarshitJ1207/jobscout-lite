@@ -1,0 +1,317 @@
+# Companies jobscout-lite fetches. Every entry is a public job feed checked on 2026-12-20.
+#
+#   ats      which job-board system the company uses (greenhouse, lever, ashby, smartrecruiters, workday, ...)
+#   slug     the company's id on that system
+#   enabled  false = listed but not fetched
+#
+# Don't edit this file for your own changes: use `./scout companies add|remove|enable`, which writes
+# me/companies.yaml (same name there overrides this file; new names are added).
+
+Adobe:
+  ats: phenom
+  slug: "careers.adobe.com|ADOBUS|us|en_us|software engineer"
+
+Adyen:
+  ats: greenhouse
+  slug: adyen
+
+Airbnb:
+  ats: greenhouse
+  slug: airbnb
+
+Airwallex:
+  ats: ashby
+  slug: airwallex
+
+Amazon:
+  ats: amazon
+  slug: software-development
+
+Anthropic:
+  ats: greenhouse
+  slug: anthropic
+
+Apple:
+  ats: apple
+  slug: cloud-and-infrastructure-SFTWR-CLD+devops-and-site-reliability-SFTWR-DSR+information-systems-and-technology-SFTWR-ISTECH
+
+Block:
+  ats: greenhouse
+  slug: block
+
+Bloomberg:
+  ats: avature
+  slug: "bloomberg.avature.net|careers"
+
+Brex:
+  ats: greenhouse
+  slug: brex
+
+Canva:
+  ats: smartrecruiters
+  slug: canva
+
+Checkout.com:
+  ats: ashby
+  slug: checkout.com
+
+Cisco:
+  ats: phenom
+  slug: "careers.cisco.com|CISCISGLOBAL|global|en_global|software engineer"
+
+Cloudflare:
+  ats: greenhouse
+  slug: cloudflare
+
+Cockroach Labs:
+  ats: greenhouse
+  slug: cockroachlabs
+
+Coinbase:
+  ats: greenhouse
+  slug: coinbase
+
+CRED:
+  ats: lever
+  slug: cred
+
+Databricks:
+  ats: greenhouse
+  slug: databricks
+
+Datadog:
+  ats: greenhouse
+  slug: datadog
+
+Delivery Hero:
+  ats: smartrecruiters
+  slug: deliveryhero
+
+Dropbox:
+  ats: greenhouse
+  slug: dropbox
+
+Elastic:
+  ats: greenhouse
+  slug: elastic
+
+Fastly:
+  ats: greenhouse
+  slug: fastly
+
+Figma:
+  ats: greenhouse
+  slug: figma
+
+Freshworks:
+  ats: smartrecruiters
+  slug: freshworks
+
+GetYourGuide:
+  ats: ashby
+  slug: getyourguide
+
+GitLab:
+  ats: greenhouse
+  slug: gitlab
+
+Goldman Sachs:
+  ats: goldman
+  slug: engineer
+
+Grab:
+  ats: smartrecruiters
+  slug: grab
+
+Grafana Labs:
+  ats: greenhouse
+  slug: grafanalabs
+
+Groww:
+  ats: greenhouse
+  slug: groww
+
+InMobi:
+  ats: greenhouse
+  slug: inmobi
+
+JPMorgan Chase:
+  ats: oraclecloud
+  slug: "jpmc.fa.oraclecloud.com|CX_1001|software engineer"
+
+Meesho:
+  ats: lever
+  slug: meesho
+
+Microsoft:
+  ats: eightfold
+  slug: "apply.careers.microsoft.com|microsoft.com|software engineer"
+
+Mollie:
+  ats: ashby
+  slug: mollie
+
+MongoDB:
+  ats: greenhouse
+  slug: mongodb
+
+Monzo:
+  ats: greenhouse
+  slug: monzo
+
+N26:
+  ats: greenhouse
+  slug: n26
+
+NetApp:
+  ats: eightfold
+  slug: "netapp.eightfold.ai|netapp.com|engineer"
+
+Netflix:
+  ats: eightfold
+  slug: "explore.jobs.netflix.net|netflix.com|engineer"
+
+Netskope:
+  ats: greenhouse
+  slug: netskope
+
+Nutanix:
+  ats: jobvite
+  slug: nutanix
+
+Okta:
+  ats: greenhouse
+  slug: okta
+
+OpenAI:
+  ats: ashby
+  slug: openai
+
+Oracle:
+  ats: oraclecloud
+  slug: "eeho.fa.us2.oraclecloud.com|CX_45001|software engineer"
+
+Palantir:
+  ats: lever
+  slug: palantir
+
+Plaid:
+  ats: ashby
+  slug: plaid
+
+Pure Storage:
+  ats: greenhouse
+  slug: purestorage
+
+Qualcomm:
+  ats: eightfold
+  slug: "careers.qualcomm.com|qualcomm.com|software engineer"
+
+Razorpay:
+  ats: greenhouse
+  slug: razorpaysoftwareprivatelimited
+
+Redis:
+  ats: ashby
+  slug: redis
+
+Rubrik:
+  ats: greenhouse
+  slug: rubrik
+
+Salesforce:
+  ats: workday
+  slug: "salesforce|wd12|External_Career_Site"
+
+Sarvam AI:
+  ats: ashby
+  slug: sarvam
+
+ServiceNow:
+  ats: smartrecruiters
+  slug: servicenow
+
+Snowflake:
+  ats: ashby
+  slug: snowflake
+
+Stripe:
+  ats: greenhouse
+  slug: stripe
+
+Supabase:
+  ats: ashby
+  slug: supabase
+
+Swiggy:
+  ats: smartrecruiters
+  slug: swiggy
+
+Temporal:
+  ats: ashby
+  slug: temporal
+
+TikTok:
+  ats: tiktok
+  slug: "6704215862603155720"
+
+Turnitin:
+  ats: smartrecruiters
+  slug: TurnitinLLC
+
+Twilio:
+  ats: greenhouse
+  slug: twilio
+
+UiPath:
+  ats: ashby
+  slug: uipath
+
+Vercel:
+  ats: greenhouse
+  slug: vercel
+
+Wealthsimple:
+  ats: ashby
+  slug: wealthsimple
+
+Wise:
+  ats: smartrecruiters
+  slug: wise
+
+Zscaler:
+  ats: greenhouse
+  slug: zscaler
+
+# --- Workday: off by default. Workday puts a bot challenge in front of its sites after a few requests from
+# one IP, and jobscout-lite stops instead of working around it. Try: ./scout companies enable NVIDIA
+
+BrowserStack:
+  ats: workday
+  slug: "browserstack|wd3|External"
+  enabled: false
+
+CrowdStrike:
+  ats: workday
+  slug: "crowdstrike|wd5|crowdstrikecareers"
+  enabled: false
+
+NVIDIA:
+  ats: workday
+  slug: "nvidia|wd5|NVIDIAExternalCareerSite"
+  enabled: false
+
+Sprinklr:
+  ats: workday
+  slug: "sprinklr|wd1|careers"
+  enabled: false
+
+Target:
+  ats: workday
+  slug: "target|wd5|targetcareers"
+  enabled: false
+
+Workday:
+  ats: workday
+  slug: "workday|wd5|Workday"
+  enabled: false

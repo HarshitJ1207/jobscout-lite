@@ -1,0 +1,34 @@
+# Your profile. Jev reads everything below (except `name`) to judge how well each job fits you.
+# Generate it from your resume with the setup-profile skill, or copy this file to me/profile.yaml and edit.
+# After editing: ./scout check
+# Editing the fields Jev sees makes already-scored jobs get re-scored on the next run (costs a little).
+
+name: Alex Example            # only for you; never sent anywhere
+
+# ~100-150 words. Be concrete: role, years, stack, what you built, what you want next, what you don't want.
+summary: >
+  Backend software engineer with 2.5 years at a Bengaluru fintech. Builds payment and ledger services in
+  Java (Spring Boot) and Go on AWS, with Postgres, Kafka and Redis. Owned the move of the reconciliation job
+  to an event-driven service that cut settlement delays from hours to minutes. Comfortable with on-call,
+  observability and system design. Wants backend or platform roles at product companies; not interested in
+  frontend, mobile, QA or pure data science.
+
+years_experience: 2.5
+lives_in: Bengaluru, India
+needs_visa_sponsorship_abroad: true
+location_preference: >
+  India (Bengaluru preferred, Hyderabad or Pune fine) or remote from India. Open to moving abroad
+  (UK, Ireland, Netherlands, Germany, Singapore) if the company sponsors the visa.
+
+target_roles: [backend engineer, software engineer, platform engineer, site reliability engineer]
+avoid_roles: [frontend, mobile, QA / test, data scientist, engineering manager, sales engineer]
+skills:
+  strong: [Java, Spring Boot, Go, Postgres, Kafka, Redis, AWS, REST APIs]
+  working: [Kubernetes, Docker, Terraform, Python, gRPC]
+
+# Jobs scoring below this (0-100) are hidden from `./scout jobs` (see them with --min-score 0).
+min_score: 40
+
+jev:
+  daily_usd_cap: 0.25         # hard stop for Jev spend per day (about 2,500 jobs at ~$0.0001 each)
+  max_jobs_per_run: 1500      # at most this many Jev calls per run

@@ -1,0 +1,9 @@
+# your data: never commit
+.env
+me/
+data/
+*.db
+*.db-*
+resume.*
+
+node_modules/

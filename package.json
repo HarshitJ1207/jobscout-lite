@@ -1,0 +1,11 @@
+{
+  "name": "jobscout-lite",
+  "version": "0.1.0",
+  "description": "Fetch jobs from company career feeds, filter them, score them with Jev, track applications.",
+  "type": "module",
+  "private": true,
+  "bin": { "scout": "./scout" },
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "yaml": "^2.6.0" }
+}

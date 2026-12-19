@@ -1,0 +1,34 @@
+# Static filter: free rules that decide which jobs are worth a Jev call. Generate it with the setup-profile
+# skill, or copy to me/filters.yaml and edit. Tune it with `./scout test-filter` (free, shows random passes and
+# rejects with the reason).
+#
+# Terms are case-insensitive and match whole words: "sre" matches "Senior SRE" but not "presreading".
+# Spaces also match "-", "_" and "/": "back end" matches "Back-End". Wrap a term in slashes for a regex: '/sde[- ]?(i|1|2)\b/'
+# Aim for a filter that keeps a few hundred jobs out of ~25,000: Jev judges fit, this only removes the obvious misses.
+
+title:
+  # A job title must contain at least one of these...
+  include: [backend, back end, software engineer, software developer, sde, swe, platform engineer,
+            infrastructure engineer, site reliability, sre, devops engineer, java developer, golang,
+            distributed systems, member of technical staff, mts]
+  # ...and none of these.
+  exclude: [senior, sr, frontend, front end, ios, android, mobile, intern, internship, principal, '/(?<!technical )staff/', distinguished,
+            director, manager, head of, vp, architect, lead, qa, test, sdet, data scientist, machine learning,
+            sales, solutions engineer, support engineer, embedded, firmware, hardware, salesforce, sap]
+
+location:
+  countries: [India]                  # jobs located in any of these countries pass
+  cities: []                          # extra place names to accept, e.g. [Singapore, Dublin]
+  # Remote jobs outside your countries: any = keep all, regions = keep only when no region is stated or the
+  # location mentions one of remote_regions, no = drop.
+  remote: regions
+  remote_regions: [APAC, Asia, Worldwide, Global, Anywhere, EMEA]
+  unknown: keep                       # location text we can't place: keep | drop
+
+exclude_companies: []                 # e.g. your current employer
+
+# Drop jobs whose description requires more years than this (null = off). Allow some stretch.
+max_years_required: 5
+
+# Drop jobs whose description contains any of these (optional).
+description_exclude: [security clearance, US citizenship required]
